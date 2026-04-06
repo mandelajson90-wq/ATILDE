@@ -1,0 +1,12 @@
+{
+  "name": "JERENIC",
+  "short_name": "JERENIC",
+  "description": "Chat con JERENIC",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#f7f7f7",
+  "theme_color": "#5b8dee",
+  "icons": [
+    { "src": "img/profile.png", "sizes": "192x192", "type": "image/png" }
+  ]
+}

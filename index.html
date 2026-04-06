@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>JERENIC</title>
+  <link rel="manifest" href="manifest.json">
+  <meta name="theme-color" content="#f5f5f5">
+  <link rel="stylesheet" href="css/style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+</head>
+<body class="theme-white">
+
+  <div id="sidebar">
+    <div id="sidebar-header">
+      <span class="sidebar-title">JERENIC</span>
+      <button id="newChatBtn" title="Nuevo chat">＋</button>
+    </div>
+    <div id="chatList"></div>
+    <div id="sidebar-footer">
+
+      <!-- SELECTOR DE TEMA -->
+      <div class="theme-selector">
+        <span class="setting-label">Tema</span>
+        <div class="theme-btns">
+          <button class="theme-btn active" data-theme="theme-white" title="Blanco">⬜</button>
+          <button class="theme-btn" data-theme="theme-gray" title="Gris">🔲</button>
+          <button class="theme-btn" data-theme="theme-black" title="Negro">⬛</button>
+        </div>
+      </div>
+
+      <label>Modelo
+        <select id="modelSelect">
+          <option value="llama-3.1-8b-instant">Llama 8b (rápido)</option>
+          <option value="llama-3.3-70b-versatile" selected>Llama 70b</option>
+          <option value="mixtral-8x7b-32768">Mixtral</option>
+        </select>
+      </label>
+      <label>Temperatura
+        <div class="slider-row">
+          <input type="range" id="tempSlider" min="0" max="1" step="0.05" value="0.7">
+          <span id="tempVal">0.7</span>
+        </div>
+      </label>
+      <label>Tokens máx.
+        <div class="slider-row">
+          <input type="range" id="tokensSlider" min="256" max="4096" step="256" value="2048">
+          <span id="tokensVal">2048</span>
+        </div>
+      </label>
+      <label>Fuente
+        <div class="slider-row">
+          <input type="range" id="fontSlider" min="11" max="18" step="1" value="13">
+          <span id="fontVal">13px</span>
+        </div>
+      </label>
+    </div>
+  </div>
+
+  <div id="app">
+    <header>
+      <div class="header-left">
+        <button id="sidebarToggle">☰</button>
+        <h1>JERENIC <span id="model-badge">sonnet</span></h1>
+      </div>
+      <div class="header-actions">
+        <button id="searchBtn" title="Buscar en chat">🔍</button>
+        <button id="exportBtn" title="Exportar chat">⬇</button>
+        <button id="clearBtn" title="Limpiar chat">↺</button>
+      </div>
+    </header>
+
+    <div id="searchBar" class="hidden">
+      <input id="searchInput" placeholder="Buscar en el chat..." autocomplete="off">
+      <span id="searchCount"></span>
+      <button id="searchClose">✕</button>
+    </div>
+
+    <div id="personalityBar">
+      <span class="bar-label">Modo:</span>
+      <button class="mode-btn active" data-mode="normal">💬 Normal</button>
+      <button class="mode-btn" data-mode="jugueton">🎮 Juguetón</button>
+      <button class="mode-btn" data-mode="creativo">🎨 Creativo</button>
+      <button class="mode-btn" data-mode="tech">💻 Tech</button>
+      <button class="mode-btn" data-mode="custom">✏ Custom</button>
+    </div>
+
+    <div id="customPromptBar" class="hidden">
+      <textarea id="customPrompt" placeholder="Escribí el system prompt personalizado..." rows="2"></textarea>
+      <button id="saveCustom">Guardar</button>
+    </div>
+
+    <div id="messages">
+      <div class="welcome">
+        <div class="welcome-avatar">
+          <img src="img/profile.png" alt="JERENIC" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+          <div class="avatar-fallback">J</div>
+        </div>
+        <div class="welcome-name">JERENIC</div>
+        <div class="welcome-tags">
+          <span class="tag">😶 Tímido</span>
+          <span class="tag">🎮 Juguetón</span>
+          <span class="tag">⚡ Impredecible</span>
+        </div>
+        <p>Eh... hola. Soy Jerenic. P-podés hablarme de lo que quieras si querés...</p>
+      </div>
+    </div>
+
+    <div id="imagePreviewBar" class="hidden">
+      <img id="imagePreview" src="" alt="preview">
+      <button id="removeImg">✕</button>
+    </div>
+
+    <div id="inputArea">
+      <label id="imgBtn" title="Adjuntar imagen">
+        <input type="file" id="fileInput" accept="image/*" hidden>📎
+      </label>
+      <button id="voiceBtn" title="Voz">🎤</button>
+      <textarea id="input" placeholder="Escribile algo a Jerenic... (/ para comandos)" rows="1"></textarea>
+      <button id="sendBtn">→</button>
+    </div>
+
+    <div id="cmdPalette" class="hidden">
+      <div class="cmd-item" data-cmd="/limpiar">🗑 /limpiar — Limpiar chat</div>
+      <div class="cmd-item" data-cmd="/exportar">⬇ /exportar — Exportar chat</div>
+      <div class="cmd-item" data-cmd="/normal">💬 /normal — Modo Normal</div>
+      <div class="cmd-item" data-cmd="/jugueton">🎮 /jugueton — Modo Juguetón</div>
+      <div class="cmd-item" data-cmd="/creativo">🎨 /creativo — Modo Creativo</div>
+      <div class="cmd-item" data-cmd="/tech">💻 /tech — Modo Tech</div>
+    </div>
+
+    <div id="toast"></div>
+  </div>
+
+  <script src="js/utils.js"></script>
+  <script src="js/imageHandler.js"></script>
+  <script src="js/voice.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
